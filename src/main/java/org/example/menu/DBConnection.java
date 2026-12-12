@@ -1,4 +1,4 @@
-package org.example;
+package org.example.menu;
 
 import java.sql.*;
 import java.time.LocalDate;
