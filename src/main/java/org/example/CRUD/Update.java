@@ -34,13 +34,12 @@ public class Update {
 
         System.out.println("Enter the Book's new pages");
         Integer pages = input.nextInt();
+        input.nextLine();
 
         book.setTitle(title);
         book.setAuthor(author);
         book.setNum_copies(copies);
         book.setNum_pages(pages);
-
-        em.persist(book);
 
         System.out.println("Book updated successfully");
 
@@ -76,9 +75,8 @@ public class Update {
         member.setBirth_date(birthdate);
         member.setPhone(pages);
 
-        em.persist(member);
-
         System.out.println("Member updated successfully");
+
     }
 
     public static void updateLoan(EntityManager em, Scanner input){
@@ -103,7 +101,7 @@ public class Update {
         }
 
         System.out.println("Enter the new Loan's Member ID");
-        int  member_id = input.nextInt();
+        Integer member_id = input.nextInt();
 
         Member member = em.find(Member.class, member_id);
         if(member == null){
@@ -122,8 +120,6 @@ public class Update {
         loan.setMember(member);
         loan.setLoan_start_date(start);
         loan.setLoan_end_date(end);
-
-        em.persist(loan);
 
         System.out.println("Loan updated successfully");
 

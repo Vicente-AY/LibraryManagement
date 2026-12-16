@@ -10,19 +10,20 @@ import java.util.List;
 public class Book {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "book_id")
-    private String book_id;
+    private Integer book_id;
 
-    @Column(name = "title")
+    @Column(name = "title", length = 120, nullable = false)
     private String title;
 
-    @Column(name= "num_copies")
+    @Column(name= "num_copies", nullable = false)
     private Integer num_copies;
 
-    @Column(name = "author")
+    @Column(name = "author", length = 120, nullable = false)
     private String author;
 
-    @Column(name = "num_pages")
+    @Column(name = "num_pages", nullable = false)
     private Integer num_pages;
 
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL)
@@ -32,7 +33,7 @@ public class Book {
 
     public Book(){}
 
-    public Book(String book_id, String title, Integer num_copies, String author, Integer num_pages){
+    public Book(Integer book_id, String title, Integer num_copies, String author, Integer num_pages){
 
         this.book_id = book_id;
         this.title = title;
@@ -42,12 +43,29 @@ public class Book {
 
     }
 
+    @Override
+    public String toString(){
+        return "Book ID: " + book_id + " Title: " + title + " Number available copies: " + num_copies + " Author: " + author + " Number of pages: " + num_pages;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Book other)) return false;
+        return book_id != null && book_id.equals(other.book_id);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
+
     //Getters y setters
 
-    public String getBook_id(){
+    public Integer getBook_id(){
         return book_id;
     }
-    public void setBook_id(String book_id){
+    public void setBook_id(Integer book_id){
         this.book_id = book_id;
     }
     public String getTitle(){

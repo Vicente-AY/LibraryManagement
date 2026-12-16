@@ -11,19 +11,20 @@ import java.util.List;
 public class Member {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "member_num")
     private Integer member_num;
 
-    @Column(name = "first_name")
+    @Column(name = "first_name", length = 50, nullable = false)
     private String first_name;
 
-    @Column(name = "last_name")
+    @Column(name = "last_name", length = 50, nullable = false)
     private String last_name;
 
-    @Column(name = "birth_date")
+    @Column(name = "birth_date", nullable = false)
     private LocalDate birth_date;
 
-    @Column(name = "phone")
+    @Column(name = "phone", length = 15, nullable = true)
     private String phone;
 
     @OneToMany(mappedBy = "member")
@@ -41,6 +42,27 @@ public class Member {
         this.birth_date = birth_date;
         this.phone = phone;
 
+    }
+
+    @Override
+    public String toString(){
+        return "ID: " + member_num + " Full Name: " + first_name + " " + last_name + " Birthdate: " + birth_date + " Phone number " + phone;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Member other)) return false;
+        return member_num != null && member_num.equals(other.member_num);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
+
+    public String printOverdue(){
+        return first_name + " " + phone;
     }
 
     //Getters y setters

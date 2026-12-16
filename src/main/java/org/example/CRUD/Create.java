@@ -1,9 +1,7 @@
 package org.example.CRUD;
 
 import jakarta.persistence.EntityManager;
-import org.example.model.Book;
-import org.example.model.Loan;
-import org.example.model.Member;
+import org.example.model.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
@@ -99,6 +97,8 @@ public class Create {
         loan.setMember(member);
         loan.setLoan_start_date(start_date);
         loan.setLoan_end_date(endDate);
+
+        book.setNum_copies(book.getNum_copies() -1);
 
         em.persist(loan);
 

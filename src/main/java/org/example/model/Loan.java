@@ -9,6 +9,7 @@ import java.time.LocalDate;
 public class Loan {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "loan_id")
     private Integer loan_id;
 
@@ -20,10 +21,10 @@ public class Loan {
     @JoinColumn(name = "member_num", nullable = false, foreignKey = @ForeignKey(name = "member_num"))
     private Member member;
 
-    @Column(name = "loan_start_date")
+    @Column(name = "loan_start_date", nullable = false)
     private LocalDate loan_start_date;
 
-    @Column(name = "loan_end_date")
+    @Column(name = "loan_end_date", nullable = false)
     private LocalDate loan_end_date;
 
     //Constructores
@@ -39,6 +40,31 @@ public class Loan {
         this.loan_end_date = loan_end_date;
 
     }
+
+    /*
+    @Override
+    public String toString(){
+        return "Loan ID: " + loan_id + " Book title: " + book.getTitle() + " Loaned Member: " + member.getFirst_name() + " Loaned Start/End dates " + loan_start_date + "/" + loan_end_date;
+    }
+    */
+
+    @Override
+    public String toString() {
+        return "Loan ID: " + loan_id + " | Start date: " + loan_start_date + " | End date: " + loan_end_date;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Loan other)) return false;
+        return loan_id != null && loan_id.equals(other.loan_id);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
+
 
     //Getters y setters
 
