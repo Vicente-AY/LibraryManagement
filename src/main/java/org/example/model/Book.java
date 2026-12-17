@@ -20,7 +20,7 @@ public class Book {
     @Column(name= "num_copies", nullable = false)
     private Integer num_copies;
 
-    @Column(name = "author", length = 120, nullable = false)
+    @Column(name = "author", length = 80, nullable = false)
     private String author;
 
     @Column(name = "num_pages", nullable = false)

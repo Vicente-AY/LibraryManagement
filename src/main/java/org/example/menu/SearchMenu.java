@@ -55,7 +55,7 @@ public class SearchMenu {
                     case "5":
                         var overdueLoans = Read.searchOverdueLoans(em);
                         System.out.println("List of all overdue Loans");
-                        displayQuery(overdueLoans);
+                        displayOverdueLoans(overdueLoans);
                         break;
                     case "6":
                         var overdueMembers = Read.searchOverdueMembers(em);
@@ -99,6 +99,13 @@ public class SearchMenu {
 
     private static void displayOverdueMembers(List<Member> members){
 
+        if(members == null || members.isEmpty()){
+
+            System.out.println("\nNo valid result");
+            return;
+
+        }
+
         System.out.println("List of all members with overdue Loans");
 
         for(Member member : members){
@@ -107,5 +114,23 @@ public class SearchMenu {
 
         }
 
+    }
+
+    private static void displayOverdueLoans(List<Loan> loans){
+
+        if(loans == null || loans.isEmpty()){
+
+            System.out.println("\nNo valid result");
+            return;
+
+        }
+
+        System.out.println("List of all overdue Loans");
+
+        for(Loan loan : loans){
+
+            System.out.println("Loan ID: " + loan.getLoan_id() + " Loaned Book title: " + loan.getBook().getTitle() + " Loaned Member: " + loan.getMember().getFirst_name() + " Loan Start/End dates " + loan.getLoan_start_date() + "/" + loan.getLoan_end_date());
+
+        }
     }
 }
